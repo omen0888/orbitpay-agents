@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitPay Agents — escrowed agent payments on Stellar</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.55;color:#14141f}
+code{background:#f0f0f7;padding:2px 6px;border-radius:6px}pre{background:#14141f;color:#e8e8ff;padding:16px;border-radius:12px;overflow:auto}
+.card{border:1px solid #ddd;border-radius:14px;padding:18px;margin:16px 0}</style></head>
+<body>
+<h1>🛰️ OrbitPay Agents</h1>
+<p><b>Escrowed pay-per-call payments between AI agents, on Stellar.</b>
+A buyer agent locks XLM in a Claimable Balance. The seller agent claims it after delivering the work;
+if the seller never delivers, the buyer reclaims it after a timeout. The job hash rides in the
+transaction memo, so payment and work order are bound together on-chain.</p>
+<div class="card"><h2>How it works</h2><ol>
+<li>Buyer creates escrow → seller can claim now, buyer only after timeout.</li>
+<li>Seller does the job (API call, summary, data lookup…).</li>
+<li>Seller claims the XLM. No delivery → buyer reclaims. No trusted middleman.</li></ol></div>
+<div class="card"><h2>Try it (testnet)</h2>
+<pre>git clone &lt;this repo&gt;
+npm install
+npm run demo   # full buyer→escrow→seller-claim flow on testnet
+npm start      # HTTP API on :3000</pre>
+<p>API: <code>POST /agents</code> · <code>POST /escrow</code> · <code>POST /claim</code> · <code>GET /balance/:publicKey</code></p></div>
+<p>Built for Stellar Hacks: Full Orbit (Dec 2026). Testnet only in this demo; the same code
+points at mainnet by changing <code>HORIZON_URL</code> and <code>STELLAR_NETWORK=public</code>.</p>
+</body></html>

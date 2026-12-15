@@ -1,0 +1,21 @@
+{
+  "name": "orbitpay-agents",
+  "version": "0.1.0",
+  "description": "Escrowed pay-per-call payments between AI agents on Stellar (Claimable Balances)",
+  "main": "src/orbitpay.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "demo": "node src/demo.js",
+    "start": "node src/server.js",
+    "test": "node test/smoke.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "express": "^5.3.0"
+  }
+}
